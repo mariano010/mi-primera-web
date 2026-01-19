@@ -77,8 +77,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $message = htmlspecialchars($_POST['message'] ?? '');
 
     if (!empty($name) && !empty($email) && !empty($message)) {
-        // Simulación de envío exitoso
-        $formStatus = 'success';
+        if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            // Simulación de envío exitoso
+            $formStatus = 'success';
+        } else {
+            $formStatus = 'error_email';
+        }
     } else {
         $formStatus = 'error';
     }
