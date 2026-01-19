@@ -188,6 +188,14 @@ include 'header.php';
                         <p class="text-gray-400 text-xs">Por favor complete todos los campos requeridos.</p>
                     </div>
                 </div>
+            <?php elseif ($formStatus === 'error_email'): ?>
+                <div class="mb-8 p-4 rounded-xl bg-bg border border-red-500/30 shadow-neu-in flex items-center gap-4">
+                    <i class="ph ph-warning text-2xl text-red-500"></i>
+                    <div>
+                        <h4 class="text-red-500 font-bold text-sm">ERROR IN TRANSMISSION</h4>
+                        <p class="text-gray-400 text-xs">El formato del correo electrónico no es válido.</p>
+                    </div>
+                </div>
             <?php endif; ?>
 
             <form method="POST" action="#contact" class="space-y-8 bg-bg p-8 rounded-3xl shadow-neu-out">
