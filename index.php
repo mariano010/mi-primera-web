@@ -24,12 +24,12 @@ include 'header.php';
                             <span>[<?php echo $activeReel['type']; ?>]</span>
                         </div>
                         <div class="rounded-xl overflow-hidden shadow-neu-in bg-black aspect-video relative group w-full">
-                            <iframe 
+                            <iframe
                                 class="w-full h-full"
-                                src="https://www.youtube.com/embed/<?php echo $activeReel['video_id']; ?>?rel=0&showinfo=0" 
-                                title="YouTube video player" 
-                                frameborder="0" 
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                src="https://www.youtube.com/embed/<?php echo $activeReel['video_id']; ?>?rel=0&showinfo=0"
+                                title="YouTube video player"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowfullscreen>
                             </iframe>
                         </div>
@@ -44,14 +44,14 @@ include 'header.php';
                 <!-- Playlist Selector -->
                 <div class="lg:col-span-1 flex flex-col gap-4">
                     <h4 class="text-sm font-bold text-gray-500 tracking-wider mb-2">AVAILABLE_FILES //</h4>
-                    
+
                     <?php foreach ($reels as $reel): ?>
                         <a href="?reel=<?php echo $reel['id']; ?>#reel" class="block group">
                             <div class="p-4 rounded-xl transition-all duration-300 border border-transparent
-                                <?php echo ($currentReelIndex === $reel['id']) 
-                                    ? 'bg-bg shadow-neu-in border-accent/20' 
+                                <?php echo ($currentReelIndex === $reel['id'])
+                                    ? 'bg-bg shadow-neu-in border-accent/20'
                                     : 'bg-bg shadow-neu-out hover:shadow-neu-out-sm hover:border-accent/10'; ?>">
-                                
+
                                 <div class="flex items-center justify-between mb-2">
                                     <span class="text-xs font-bold <?php echo ($currentReelIndex === $reel['id']) ? 'text-accent' : 'text-gray-500 group-hover:text-gray-300'; ?>">
                                         FILE_0<?php echo $reel['id'] + 1; ?>
@@ -69,7 +69,7 @@ include 'header.php';
                             </div>
                         </a>
                     <?php endforeach; ?>
-                    
+
                     <div class="mt-auto p-4 rounded-xl bg-bg shadow-neu-out text-center border border-white/5 opacity-60">
                          <i class="ph ph-warning-circle text-2xl text-yellow-500 mb-2"></i>
                          <p class="text-[10px] text-gray-500">Selecciona un archivo para cargarlo en el buffer principal.</p>
@@ -196,9 +196,18 @@ include 'header.php';
                         <p class="text-gray-400 text-xs">El formato del correo electrónico no es válido.</p>
                     </div>
                 </div>
+            <?php elseif ($formStatus === 'error_csrf'): ?>
+                <div class="mb-8 p-4 rounded-xl bg-bg border border-red-500/30 shadow-neu-in flex items-center gap-4">
+                    <i class="ph ph-warning text-2xl text-red-500"></i>
+                    <div>
+                        <h4 class="text-red-500 font-bold text-sm">SECURITY ERROR</h4>
+                        <p class="text-gray-400 text-xs">Token de seguridad inválido. Por favor recarga la página.</p>
+                    </div>
+                </div>
             <?php endif; ?>
 
             <form method="POST" action="#contact" class="space-y-8 bg-bg p-8 rounded-3xl shadow-neu-out">
+                <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
                 <div class="space-y-2">
                     <label class="text-xs text-accent font-bold ml-2">UID_NAME</label>
                     <input type="text" name="name" placeholder="Tu Nombre" class="w-full bg-bg rounded-xl px-6 py-4 text-gray-300 shadow-neu-in focus:outline-none focus:ring-1 focus:ring-accent/50 transition-all placeholder-gray-600">

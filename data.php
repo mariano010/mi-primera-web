@@ -2,6 +2,11 @@
 // --- data.php ---
 // Este archivo maneja puramente los datos y la lógica del backend.
 
+session_start();
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 // 1. Datos para la sección DEMO REEL
 $reels = [
     0 => [
@@ -76,15 +81,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = htmlspecialchars($_POST['email'] ?? '');
     $message = htmlspecialchars($_POST['message'] ?? '');
 
-    if (!empty($name) && !empty($email) && !empty($message)) {
-        if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            // Simulación de envío exitoso
-            $formStatus = 'success';
-        } else {
-            $formStatus = 'error_email';
-        }
+    // Validate CSRF token
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        $formStatus = 'error_csrf';
     } else {
-        $formStatus = 'error';
+        if (!empty($name) && !empty($email) && !empty($message)) {
+            if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                // Simulación de envío exitoso
+                $formStatus = 'success';
+            } else {
+                $formStatus = 'error_email';
+            }
+        } else {
+            $formStatus = 'error';
+        }
     }
 }
 ?>
